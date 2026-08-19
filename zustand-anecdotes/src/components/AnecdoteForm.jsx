@@ -1,12 +1,19 @@
-import { useAnecdoteActions } from "../store"
+import { useAnecdoteActions } from "../stores/anecdoteStore"
+import { useNotificationActions } from "../stores/notificationStore"
 
 const AnecdoteForm = () => {
   const { add } = useAnecdoteActions()
+  const { setMessage } = useNotificationActions()
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    add(e.target.anecdote.value)
+    const text = e.target.anecdote.value
+    add(text)
+    setMessage(`Added anecdote ${text}!`)
     e.target.reset()
+    setTimeout(() => {
+      setMessage("")
+    }, 5000)
   }
 
   return (

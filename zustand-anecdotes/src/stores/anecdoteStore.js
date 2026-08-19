@@ -3,7 +3,7 @@ import {
   getAllAnecdotes,
   addAnecdote,
   upvoteAnecdote,
-} from "./services/anecdoteService"
+} from "../services/anecdoteService"
 
 const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],

@@ -6,6 +6,7 @@ export const getAllAnecdotes = async () => {
   return await response.json()
 }
 
+// pushes 6-8 again to create a separate branch
 export const addAnecdote = async (anecdote) => {
   const response = await fetch(backendUrl, {
     method: "POST",

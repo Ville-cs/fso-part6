@@ -1,11 +1,11 @@
 import { useAnecdoteActions } from "../store"
 
 const AnecdoteForm = () => {
-  const { addAnecdote } = useAnecdoteActions()
+  const { add } = useAnecdoteActions()
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    addAnecdote(e.target.anecdote.value)
+    add(e.target.anecdote.value)
     e.target.reset()
   }
 

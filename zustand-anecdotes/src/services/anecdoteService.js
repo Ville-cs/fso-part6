@@ -25,3 +25,11 @@ export const upvoteAnecdote = async (id, anecdote) => {
   if (!response.ok) throw new Error("Failed to update anecdote")
   return await response.json()
 }
+
+export const deleteAnecdote = async (id) => {
+  const response = await fetch(`${backendUrl}/${id}`, {
+    method: "DELETE",
+  })
+  if (!response.ok) throw new Error("Failed to delete anecdote")
+  return await response.json()
+}

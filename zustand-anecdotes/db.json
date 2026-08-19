@@ -29,26 +29,6 @@
       "content": "Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.",
       "id": "98312",
       "votes": 0
-    },
-    {
-      "content": "asdasdadsasd",
-      "votes": 0,
-      "id": "Wfv-yimrjBQ"
-    },
-    {
-      "content": "asdasd",
-      "votes": 0,
-      "id": "7QoMbHRCDC4"
-    },
-    {
-      "content": "asdasdasda",
-      "votes": 0,
-      "id": "TSQvy1zJnSQ"
-    },
-    {
-      "content": "asdasdasd",
-      "votes": 0,
-      "id": "ettyiFjrgfo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

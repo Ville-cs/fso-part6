@@ -3,6 +3,7 @@ import {
   getAllAnecdotes,
   addAnecdote,
   upvoteAnecdote,
+  deleteAnecdote,
 } from "../services/anecdoteService"
 
 const useAnecdoteStore = create((set, get) => ({
@@ -32,6 +33,16 @@ const useAnecdoteStore = create((set, get) => ({
     add: async (anecdote) => {
       const added = await addAnecdote(anecdote)
       set((state) => ({ anecdotes: [...state.anecdotes, added] }))
+    },
+    delete: async (id) => {
+      const anecdote = get().anecdotes.find((a) => a.id === id)
+      if (anecdote.votes !== 0) {
+        throw new Error("Cannot delete anecdote with votes")
+      }
+      await deleteAnecdote(id)
+      set((state) => ({
+        anecdotes: state.anecdotes.filter((anecdote) => anecdote.id !== id),
+      }))
     },
   },
 }))

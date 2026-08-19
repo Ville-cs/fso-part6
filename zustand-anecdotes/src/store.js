@@ -2,9 +2,10 @@ import { create } from "zustand"
 import {
   getAllAnecdotes,
   addAnecdote,
-} from "./components/services/anecdoteService"
+  upvoteAnecdote,
+} from "./services/anecdoteService"
 
-const useAnecdoteStore = create((set) => ({
+const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
   filter: "",
   actions: {
@@ -16,17 +17,20 @@ const useAnecdoteStore = create((set) => ({
       set(() => ({
         filter: filter,
       })),
-    upvote: (id) =>
+    upvote: async (id) => {
+      const anecdote = get().anecdotes.find((a) => a.id === id)
+      const updated = await upvoteAnecdote(id, {
+        ...anecdote,
+        votes: anecdote.votes + 1,
+      })
       set((state) => ({
         anecdotes: state.anecdotes.map((anecdote) =>
-          anecdote.id === id
-            ? { ...anecdote, votes: anecdote.votes + 1 }
-            : anecdote,
+          anecdote.id === id ? updated : anecdote,
         ),
-      })),
+      }))
+    },
     add: async (anecdote) => {
       const added = await addAnecdote(anecdote)
-      console.log(added)
       set((state) => ({ anecdotes: [...state.anecdotes, added] }))
     },
   },

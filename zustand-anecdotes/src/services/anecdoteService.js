@@ -6,13 +6,22 @@ export const getAllAnecdotes = async () => {
   return await response.json()
 }
 
-// pushes 6-8 again to create a separate branch
 export const addAnecdote = async (anecdote) => {
   const response = await fetch(backendUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ anecdote, votes: 0 }),
+    body: JSON.stringify({ content: anecdote, votes: 0 }),
   })
   if (!response.ok) throw new Error("Failed to create anecdotes")
+  return await response.json()
+}
+
+export const upvoteAnecdote = async (id, anecdote) => {
+  const response = await fetch(`${backendUrl}/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(anecdote),
+  })
+  if (!response.ok) throw new Error("Failed to update anecdote")
   return await response.json()
 }

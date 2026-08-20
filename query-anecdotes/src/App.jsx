@@ -1,33 +1,20 @@
 import AnecdoteForm from "./components/AnecdoteForm"
 import Notification from "./components/Notification"
-import { useAnecdotes } from "./useAnecdotes"
+import AnecdoteList from "./components/AnecdoteList"
+import NotificationContext from "./NotificationsContext"
+import { useState } from "react"
 
 const App = () => {
-  const { anecdotes, isPending, upvoteAnecdote } = useAnecdotes()
-
-  const handleVote = (anecdote) => {
-    upvoteAnecdote(anecdote)
-  }
-
-  if (isPending) {
-    return <div>loading data...</div>
-  }
+  const [notification, setNotification] = useState("")
 
   return (
     <div>
-      <h3>Anecdote app</h3>
-      <Notification />
-      <AnecdoteForm />
-      {anecdotes &&
-        anecdotes.map((anecdote) => (
-          <div key={anecdote.id}>
-            <div>{anecdote.content}</div>
-            <div>
-              has {anecdote.votes}
-              <button onClick={() => handleVote(anecdote)}>vote</button>
-            </div>
-          </div>
-        ))}
+      <NotificationContext.Provider value={{ notification, setNotification }}>
+        <h3>Anecdote app</h3>
+        <Notification />
+        <AnecdoteForm />
+        <AnecdoteList />
+      </NotificationContext.Provider>
     </div>
   )
 }

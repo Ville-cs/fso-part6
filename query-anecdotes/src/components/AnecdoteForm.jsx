@@ -1,13 +1,20 @@
 import { useAnecdotes } from "../useAnecdotes"
+import { useContext } from "react"
+import NotificationContext from "../NotificationsContext"
 
 const AnecdoteForm = () => {
   const { addAnecdote } = useAnecdotes()
+  const { setNotification } = useContext(NotificationContext)
 
   const onCreate = (event) => {
     event.preventDefault()
     const content = event.target.anecdote.value
     event.target.reset()
     addAnecdote(content)
+    setNotification(`Added: ${content}`)
+    setTimeout(() => {
+      setNotification("")
+    }, 5000)
   }
 
   return (

@@ -15,7 +15,8 @@ export const postAnecdote = async (anecdote) => {
     body: JSON.stringify({ content: anecdote, votes: 0 }),
   })
   if (!response.ok) {
-    throw new Error("Failed to fetch anecdotes")
+    const error = await response.json()
+    throw error
   }
   return await response.json()
 }
@@ -27,7 +28,8 @@ export const upvoteAnecdote = async (anecdote) => {
     body: JSON.stringify(anecdote),
   })
   if (!response.ok) {
-    throw new Error("Failed to fetch anecdotes")
+    const error = await response.json()
+    throw error
   }
   return await response.json()
 }

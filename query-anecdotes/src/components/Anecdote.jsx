@@ -1,10 +1,8 @@
 import { useAnecdotes } from "../useAnecdotes"
-import { useContext } from "react"
-import NotificationContext from "../NotificationsContext"
+import { useNotify } from "../useNotify"
 
 const Anecdote = ({ anecdote }) => {
-  const { setNotification } = useContext(NotificationContext)
-
+  const { setNotification } = useNotify()
   const { upvoteAnecdote } = useAnecdotes()
 
   const handleVote = (anecdote) => {

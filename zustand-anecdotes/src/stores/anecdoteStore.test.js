@@ -72,4 +72,20 @@ describe("useAnecdoteActions", () => {
     expect(filterResult.current).toStrictEqual("filtered")
     expect(anecdotesResult.current).toHaveLength(1)
   })
+
+  it("voting increments votes of an anecdote by 1", async () => {
+    const mockAnecdotes = [{ id: 1, content: "Test", votes: 0 }]
+    useAnecdoteStore.setState({ anecdotes: mockAnecdotes })
+
+    const updatedAnecdote = { ...mockAnecdotes, votes: 1 }
+    upvoteAnecdote.mockResolvedValue(updatedAnecdote)
+
+    const { result } = renderHook(() => useAnecdoteActions())
+    await act(async () => {
+      await result.current.upvote(mockAnecdotes[0].id)
+    })
+
+    const { result: anecdoteResult } = renderHook(() => useAnecdotes())
+    expect(anecdoteResult.current[0].votes).toBe(updatedAnecdote.votes)
+  })
 })

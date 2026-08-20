@@ -19,3 +19,15 @@ export const postAnecdote = async (anecdote) => {
   }
   return await response.json()
 }
+
+export const upvoteAnecdote = async (anecdote) => {
+  const response = await fetch(`${baseUrl}/${anecdote.id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(anecdote),
+  })
+  if (!response.ok) {
+    throw new Error("Failed to fetch anecdotes")
+  }
+  return await response.json()
+}

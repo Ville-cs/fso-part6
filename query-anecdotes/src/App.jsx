@@ -1,11 +1,18 @@
 import AnecdoteForm from "./components/AnecdoteForm"
 import Notification from "./components/Notification"
-import { useQuery } from "@tanstack/react-query"
-import { getAnecdotes } from "./requests"
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import { getAnecdotes, upvoteAnecdote } from "./requests"
 
 const App = () => {
+  const queryClient = useQueryClient()
+  const upvoteMutation = useMutation({
+    mutationFn: upvoteAnecdote,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["anecdotes"] })
+    },
+  })
   const handleVote = (anecdote) => {
-    console.log("vote")
+    upvoteMutation.mutate({ ...anecdote, votes: anecdote.votes + 1 })
   }
 
   const result = useQuery({

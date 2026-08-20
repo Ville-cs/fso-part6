@@ -1,21 +1,13 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { postAnecdote } from "../requests"
+import { useAnecdotes } from "../useAnecdotes"
 
 const AnecdoteForm = () => {
-  const queryClient = useQueryClient()
-
-  const newAnecdoteMutation = useMutation({
-    mutationFn: postAnecdote,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["anecdotes"] })
-    },
-  })
+  const { addAnecdote } = useAnecdotes()
 
   const onCreate = (event) => {
     event.preventDefault()
     const content = event.target.anecdote.value
     event.target.reset()
-    newAnecdoteMutation.mutate(content)
+    addAnecdote(content)
   }
 
   return (

@@ -6,10 +6,10 @@ vi.mock("../services/anecdoteService", () => ({
   upvoteAnecdote: vi.fn(),
 }))
 
-import { getAllAnecdotes } from "../services/anecdoteService"
+import { getAllAnecdotes, upvoteAnecdote } from "../services/anecdoteService"
 import useAnecdoteStore, {
   useAnecdotes,
-  //   useFilter,
+  useFilter,
   useAnecdoteActions,
 } from "./anecdoteStore"
 
@@ -52,5 +52,24 @@ describe("useAnecdoteActions", () => {
     const { result: anecdotesResult } = renderHook(() => useAnecdotes())
     const votes = anecdotesResult.current.map((anecdote) => anecdote.votes)
     expect(votes).toEqual([...votes].sort((a, b) => b - a))
+  })
+
+  it("component receives filtered list", async () => {
+    const mockAnecdotes = [
+      { id: 3, content: "Test", votes: 3 },
+      { id: 2, content: "filtered", votes: 1 },
+      { id: 2, content: "a cool anecdote", votes: 2 },
+    ]
+    useAnecdoteStore.setState({ anecdotes: mockAnecdotes })
+    const { result: actionsResult } = renderHook(() => useAnecdoteActions())
+    act(() => {
+      actionsResult.current.addFilter("filtered")
+    })
+
+    const { result: anecdotesResult } = renderHook(() => useAnecdotes())
+    const { result: filterResult } = renderHook(() => useFilter())
+
+    expect(filterResult.current).toStrictEqual("filtered")
+    expect(anecdotesResult.current).toHaveLength(1)
   })
 })

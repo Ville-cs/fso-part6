@@ -61,7 +61,7 @@ export const useAnecdotes = () => {
 }
 
 export const useFilter = () => {
-  useAnecdoteStore((state) => state.filter)
+  return useAnecdoteStore((state) => state.filter)
 }
 
 export const useAnecdoteActions = () =>

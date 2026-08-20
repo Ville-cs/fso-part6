@@ -34,7 +34,7 @@ const useAnecdoteStore = create((set, get) => ({
       const added = await addAnecdote(anecdote)
       set((state) => ({ anecdotes: [...state.anecdotes, added] }))
     },
-    delete: async (id) => {
+    deleteAnecdote: async (id) => {
       const anecdote = get().anecdotes.find((a) => a.id === id)
       if (anecdote.votes !== 0) {
         throw new Error("Cannot delete anecdote with votes")
@@ -50,11 +50,14 @@ const useAnecdoteStore = create((set, get) => ({
 export const useAnecdotes = () => {
   const anecdotes = useAnecdoteStore((state) => state.anecdotes)
   const filter = useAnecdoteStore((state) => state.filter)
-  if (filter)
-    return anecdotes.filter((a) =>
+  let filtered
+  if (filter) {
+    filtered = anecdotes.filter((a) =>
       a.content.toLowerCase().includes(filter.toLowerCase()),
     )
-  return anecdotes
+    return filtered.toSorted((a, b) => b.votes - a.votes)
+  }
+  return anecdotes.toSorted((a, b) => b.votes - a.votes)
 }
 
 export const useFilter = () => {

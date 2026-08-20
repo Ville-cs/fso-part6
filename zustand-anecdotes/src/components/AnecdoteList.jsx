@@ -3,7 +3,7 @@ import { useNotificationActions } from "../stores/notificationStore"
 
 const AnecdoteList = () => {
   const anecdotes = useAnecdotes()
-  const { upvote } = useAnecdoteActions()
+  const { upvote, deleteAnecdote } = useAnecdoteActions()
   const { setMessage } = useNotificationActions()
 
   const vote = (id) => {
@@ -14,13 +14,13 @@ const AnecdoteList = () => {
     }, 5000)
   }
 
-  const remove = (id) => {}
-
-  const sortedAnecdotes = anecdotes.toSorted((a, b) => b.votes - a.votes)
+  const remove = (id) => {
+    deleteAnecdote(id)
+  }
 
   return (
     <div>
-      {sortedAnecdotes.map((anecdote) => (
+      {anecdotes.map((anecdote) => (
         <div key={anecdote.id}>
           <div>{anecdote.content}</div>
           <div>
